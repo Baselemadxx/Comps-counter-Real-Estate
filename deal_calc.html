@@ -1,0 +1,509 @@
+<html>
+<head>
+<style>
+* { box-sizing: border-box; }
+body { 
+  margin: 0; 
+  font-family: var(--font-sans); 
+  background: #0f0f0f;
+  color: #e0e0e0;
+}
+.app { 
+  padding: 1.5rem; 
+  max-width: 640px; 
+  margin: 0 auto;
+}
+.title { 
+  font-size: 18px; 
+  font-weight: 600; 
+  color: #fff;
+  margin-bottom: 1.5rem;
+}
+.presets { 
+  display: grid; 
+  grid-template-columns: 1fr 1fr 1fr; 
+  gap: 8px; 
+  margin-bottom: 1.5rem; 
+}
+.preset-btn { 
+  padding: 0.6rem; 
+  border: 1px solid #333; 
+  background: #1a1a1a;
+  border-radius: 6px; 
+  font-size: 12px; 
+  cursor: pointer; 
+  color: #999;
+  transition: all 0.2s;
+  font-weight: 500;
+}
+.preset-btn:hover { 
+  background: #252525; 
+  border-color: #444;
+  color: #ccc;
+}
+.quick-input { 
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 8px; 
+  padding: 1.5rem; 
+  margin-bottom: 1.5rem; 
+}
+.input-grid { 
+  display: grid; 
+  grid-template-columns: 1fr 1fr; 
+  gap: 12px; 
+  margin-bottom: 1rem; 
+}
+.input-group { 
+  display: flex; 
+  flex-direction: column; 
+}
+.input-group label { 
+  font-size: 12px; 
+  font-weight: 500; 
+  color: #999;
+  margin-bottom: 0.35rem;
+}
+.input-group input { 
+  padding: 0.6rem 0.75rem; 
+  border: 1px solid #333; 
+  border-radius: 6px; 
+  font-size: 15px; 
+  background: #0f0f0f;
+  color: #e0e0e0;
+  transition: all 0.2s;
+}
+.input-group input:focus { 
+  outline: none; 
+  border-color: #1e40af;
+  background: #1a1a2e;
+}
+.single-input { 
+  grid-column: 1 / -1; 
+}
+.input-group.seller-input {
+  background: #1f2937;
+  border: 1px solid #60a5fa;
+  border-radius: 6px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+.input-group.seller-input label {
+  color: #60a5fa;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+.input-group.anchor-input {
+  background: #1f2937;
+  border: 1px solid #1e40af;
+  border-radius: 6px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+.input-group.anchor-input label {
+  color: #1e40af;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+.results { 
+  display: grid; 
+  grid-template-columns: 1fr 1fr; 
+  gap: 12px; 
+  margin-bottom: 1.5rem; 
+}
+.stat-box { 
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 8px; 
+  padding: 1rem; 
+}
+.stat-label { 
+  font-size: 11px; 
+  font-weight: 600; 
+  color: #666;
+  text-transform: uppercase; 
+  letter-spacing: 0.5px; 
+  margin-bottom: 0.5rem; 
+}
+.stat-value { 
+  font-size: 24px; 
+  font-weight: 700;
+  color: #fff;
+  font-family: 'Courier New', monospace;
+}
+.stat-value.max { 
+  color: #4ade80;
+}
+.stat-value.novation { 
+  color: #fbbf24;
+}
+.stat-value.window-good { 
+  color: #4ade80;
+}
+.stat-value.window-tight { 
+  color: #fbbf24;
+}
+.stat-value.window-bad { 
+  color: #f87171;
+}
+.stat-secondary { 
+  font-size: 11px; 
+  color: #666; 
+  margin-top: 0.5rem; 
+}
+.full-width { 
+  grid-column: 1 / -1; 
+}
+.script-section { 
+  background: #1a1a2e;
+  border-left: 4px solid #1e40af;
+  border-radius: 6px; 
+  padding: 1rem; 
+  margin-bottom: 1.5rem; 
+}
+.script-label { 
+  font-size: 11px; 
+  font-weight: 600; 
+  color: #60a5fa;
+  text-transform: uppercase; 
+  margin-bottom: 0.5rem; 
+}
+.script-text { 
+  font-size: 13px; 
+  color: #d0d0d0;
+  line-height: 1.5; 
+  font-style: italic; 
+}
+.copy-btn { 
+  background: transparent; 
+  border: 1px solid #333; 
+  padding: 0.4rem 0.8rem; 
+  border-radius: 4px; 
+  font-size: 11px; 
+  cursor: pointer; 
+  color: #666;
+  transition: all 0.2s; 
+  margin-top: 0.75rem;
+  font-weight: 500;
+}
+.copy-btn:hover { 
+  background: #252525;
+  border-color: #444;
+  color: #999;
+}
+.deal-history { 
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 8px; 
+  padding: 1rem; 
+  margin-bottom: 1.5rem; 
+}
+.deal-history-title {
+  font-size: 12px; 
+  font-weight: 600; 
+  color: #666; 
+  margin-bottom: 0.75rem; 
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.clear-btn {
+  font-size: 11px;
+  color: #666;
+  background: transparent;
+  border: 1px solid #333;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.clear-btn:hover {
+  color: #f87171;
+  border-color: #f87171;
+}
+.deal-item { 
+  padding: 1rem; 
+  background: #252525;
+  border-radius: 6px; 
+  margin-bottom: 0.5rem; 
+  cursor: pointer; 
+  border: 1px solid #333;
+  transition: all 0.2s; 
+}
+.deal-item:hover { 
+  border-color: #1e40af;
+  background: #1f2f4f;
+}
+.deal-item:last-child { 
+  margin-bottom: 0; 
+}
+.deal-seller-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #60a5fa;
+  margin-bottom: 0.4rem;
+}
+.deal-numbers {
+  font-size: 11px; 
+  color: #999;
+}
+.note {
+  font-size: 11px;
+  color: #666;
+  margin-top: 0.5rem;
+  font-style: italic;
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="title"><i class="ti ti-calculator" style="font-size: 20px; vertical-align: -2px; margin-right: 6px; color: #60a5fa;" aria-hidden="true"></i>Deal calculator</div>
+
+  <!-- Quick presets -->
+  <div class="presets">
+    <button class="preset-btn" onclick="loadPreset(150000)">$150K prop</button>
+    <button class="preset-btn" onclick="loadPreset(250000)">$250K prop</button>
+    <button class="preset-btn" onclick="loadPreset(500000)">$500K prop</button>
+  </div>
+
+  <!-- Quick input -->
+  <div class="quick-input">
+    <!-- SELLER NAME -->
+    <div class="input-group seller-input single-input">
+      <label>👤 Seller name (saves to history)</label>
+      <input type="text" id="sellerName" placeholder="John Smith, Maria Garcia, etc." />
+    </div>
+
+    <div class="input-grid">
+      <div class="input-group">
+        <label>Property value</label>
+        <input type="number" id="propVal" placeholder="250000" value="250000" />
+      </div>
+      <div class="input-group">
+        <label>Repair costs</label>
+        <input type="number" id="repairs" placeholder="15000" value="15000" />
+      </div>
+    </div>
+    <div class="input-grid">
+      <div class="input-group">
+        <label>Profit margin (%)</label>
+        <input type="number" id="margin" placeholder="20" value="20" />
+      </div>
+      <div class="input-group">
+        <label>Closing costs (%)</label>
+        <input type="number" id="closing" placeholder="2" value="2" />
+      </div>
+    </div>
+
+    <!-- ANCHOR INPUT -->
+    <div class="input-group anchor-input single-input">
+      <label>🎯 Their asking price (optional - enter after call)</label>
+      <input type="number" id="anchorInput" placeholder="206250" />
+      <div class="note">Once they tell you their number, plug it in to see real window</div>
+    </div>
+  </div>
+
+  <!-- Key Numbers -->
+  <div class="results">
+    <div class="stat-box full-width">
+      <div class="stat-label">Your max offer (what you can pay)</div>
+      <div class="stat-value max" id="maxVal">$195,000</div>
+      <div class="stat-secondary">68% rule ceiling</div>
+      <button class="copy-btn" onclick="copy('maxVal')">Copy</button>
+    </div>
+
+    <div class="stat-box">
+      <div class="stat-label">Novation offer (with terms)</div>
+      <div class="stat-value novation" id="novVal">$218,400</div>
+      <div class="stat-secondary">60-90 day financing</div>
+      <button class="copy-btn" onclick="copy('novVal')">Copy</button>
+    </div>
+
+    <div class="stat-box full-width">
+      <div class="stat-label" id="windowLabel">Estimated anchor (no input yet)</div>
+      <div class="stat-value window-good" id="windowVal">$206,250</div>
+      <div class="stat-secondary" id="windowDesc">Typical 80-85% of value</div>
+    </div>
+
+    <div class="stat-box full-width" id="negotiatingBox" style="display: none; border: 1px solid #1e40af;">
+      <div class="stat-label">Your negotiating window</div>
+      <div class="stat-value" id="realWindow">$11,250</div>
+      <div class="stat-secondary" id="windowAnalysis">Space between your max and their ask</div>
+    </div>
+  </div>
+
+  <!-- Script boxes -->
+  <div class="script-section">
+    <div class="script-label">Step 1: Get their anchor</div>
+    <div class="script-text">"What number would make this worth your while?"</div>
+  </div>
+
+  <div class="script-section">
+    <div class="script-label">Step 2: If above your max</div>
+    <div class="script-text">"I respect that number. Let me see if our special program qualifies you. It's 60-90 days, but gets you closer to that figure."</div>
+  </div>
+
+  <div class="script-section">
+    <div class="script-label">Step 3: Use novation or close</div>
+    <div class="script-text">"With a realtor: 6% commission + repairs. We cover everything as-is. You might net the same—or more—with us, and close in 30 days."</div>
+  </div>
+
+  <!-- Recent deals -->
+  <div class="deal-history" id="historySection" style="display: none;">
+    <div class="deal-history-title">
+      <span>Deal history</span>
+      <button class="clear-btn" onclick="clearHistory()">Clear all</button>
+    </div>
+    <div id="historyList"></div>
+  </div>
+</div>
+
+<script>
+let history = JSON.parse(localStorage.getItem('dealHistory') || '[]').slice(-10);
+
+function fmt(n) {
+  return '$' + Math.round(n).toLocaleString();
+}
+
+function calc() {
+  const prop = parseFloat(document.getElementById('propVal').value) || 250000;
+  const repairs = parseFloat(document.getElementById('repairs').value) || 0;
+  const margin = parseFloat(document.getElementById('margin').value) || 20;
+  const closing = parseFloat(document.getElementById('closing').value) || 2;
+  const anchorInput = parseFloat(document.getElementById('anchorInput').value);
+  const sellerName = document.getElementById('sellerName').value.trim();
+
+  // Max offer (68% rule - simplified)
+  const totalCosts = repairs + (prop * closing / 100);
+  const maxOffer = (prop * 0.68) - totalCosts;
+
+  // Novation (12% higher with terms)
+  const novation = maxOffer * 1.12;
+
+  // Estimated anchor (80-85% of property value)
+  const estimatedAnchor = prop * 0.825;
+
+  // Update max and novation
+  document.getElementById('maxVal').textContent = fmt(maxOffer);
+  document.getElementById('novVal').textContent = fmt(novation);
+
+  // If they entered their anchor, show real window
+  if (anchorInput && !isNaN(anchorInput)) {
+    const realWindow = anchorInput - maxOffer;
+    
+    document.getElementById('windowLabel').textContent = 'Their asking price';
+    document.getElementById('windowVal').textContent = fmt(anchorInput);
+    document.getElementById('windowVal').className = 'stat-value';
+    document.getElementById('windowDesc').textContent = 'What they told you';
+    
+    document.getElementById('negotiatingBox').style.display = 'block';
+    document.getElementById('realWindow').textContent = fmt(realWindow);
+    document.getElementById('realWindow').className = realWindow > 15000 ? 'stat-value window-good' : (realWindow > 5000 ? 'stat-value window-tight' : 'stat-value window-bad');
+    
+    if (realWindow > 15000) {
+      document.getElementById('windowAnalysis').textContent = '✓ Good negotiating room';
+    } else if (realWindow > 5000) {
+      document.getElementById('windowAnalysis').textContent = '⚠ Tight window - may need novation';
+    } else if (realWindow >= 0) {
+      document.getElementById('windowAnalysis').textContent = '✗ At or above your max - use novation';
+    } else {
+      document.getElementById('windowAnalysis').textContent = '✗ Above your max - novation required';
+    }
+  } else {
+    document.getElementById('windowLabel').textContent = 'Estimated anchor (no input yet)';
+    document.getElementById('windowVal').textContent = fmt(estimatedAnchor);
+    document.getElementById('windowVal').className = 'stat-value window-good';
+    document.getElementById('windowDesc').textContent = 'Typical 80-85% of value (enter actual when they tell you)';
+    document.getElementById('negotiatingBox').style.display = 'none';
+  }
+
+  // Store in history (only if seller name is entered)
+  if (sellerName) {
+    const deal = {
+      time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
+      seller: sellerName,
+      prop: Math.round(prop),
+      max: Math.round(maxOffer),
+      nov: Math.round(novation),
+      anchor: anchorInput ? Math.round(anchorInput) : Math.round(estimatedAnchor),
+      id: Date.now()
+    };
+    
+    // Check if this exact deal (same time/seller) already exists
+    if (!history.some(h => h.seller === deal.seller && h.prop === deal.prop && Math.abs(h.time.replace(/[^\d]/g, '') - deal.time.replace(/[^\d]/g, '')) < 10)) {
+      history.unshift(deal);
+      if (history.length > 10) history.pop();
+      localStorage.setItem('dealHistory', JSON.stringify(history));
+      updateHistory();
+    }
+  }
+}
+
+function copy(id) {
+  const el = document.getElementById(id);
+  const text = el.textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = el.nextElementSibling;
+    const orig = btn.textContent;
+    btn.textContent = 'Copied!';
+    setTimeout(() => { btn.textContent = orig; }, 1500);
+  });
+}
+
+function loadPreset(val) {
+  document.getElementById('propVal').value = val;
+  calc();
+}
+
+function loadDeal(index) {
+  const deal = history[index];
+  document.getElementById('sellerName').value = deal.seller;
+  document.getElementById('propVal').value = deal.prop;
+  document.getElementById('anchorInput').value = deal.anchor;
+  calc();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function clearHistory() {
+  if (confirm('Clear all saved deals? This cannot be undone.')) {
+    history = [];
+    localStorage.setItem('dealHistory', JSON.stringify(history));
+    updateHistory();
+  }
+}
+
+function updateHistory() {
+  const list = document.getElementById('historyList');
+  const section = document.getElementById('historySection');
+  
+  if (history.length === 0) {
+    section.style.display = 'none';
+    return;
+  }
+  
+  section.style.display = 'block';
+  list.innerHTML = history.map((h, i) => `
+    <div class="deal-item" onclick="loadDeal(${i})">
+      <div class="deal-seller-name">${h.seller}</div>
+      <div class="deal-numbers">${fmt(h.prop)} | Ask: ${fmt(h.anchor)} | Max: ${fmt(h.max)} | Nov: ${fmt(h.nov)}</div>
+    </div>
+  `).join('');
+}
+
+document.getElementById('propVal').addEventListener('input', calc);
+document.getElementById('repairs').addEventListener('input', calc);
+document.getElementById('margin').addEventListener('input', calc);
+document.getElementById('closing').addEventListener('input', calc);
+document.getElementById('anchorInput').addEventListener('input', calc);
+document.getElementById('sellerName').addEventListener('input', calc);
+
+calc();
+updateHistory();
+</script>
+</body>
+</html>
